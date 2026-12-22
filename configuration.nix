@@ -78,10 +78,20 @@
   fonts.fontconfig.defaultFonts.sansSerif = [ "Vazirmatn" ];
   fonts.fontconfig.defaultFonts.serif = [ "Vazirmatn" ];
 
+
+  # zsh
+  users.users.ixm.shell = pkgs.zsh;
+  programs.zsh = {
+    enable = true;
+    autosuggestions.enable = true;
+    syntaxHighlighting.enable = true;
+  };
+
+
   # Packages
   environment.systemPackages = with pkgs; [
     btop
-    vim
+    vim 
     telegram-desktop
     vlc
     mpv
@@ -98,8 +108,22 @@
     spotify
     gnome-extension-manager
     xwayland-satellite
+    opencode
+    opencode-desktop
     gh
-    
+    nil
+    v2rayn
+    fetch
+    cava
+    tty-clock
+    unzip
+    p7zip
+    gearlever
+
+    #
+    nix-search-tv
+    fzf
+
   ];
 
   # Programs
@@ -112,14 +136,27 @@
   programs.yazi.enable = true;
   programs.nix-ld.enable = true;
   programs.dank-material-shell = {
-  enable = true;
-  systemd.enable = true;
-};
+      enable = true;
+      systemd.enable = true;
+  };
   programs.neovim.enable = true;
+  programs.mango.enable = true;
+  programs.starship.enable = true;
+  programs.appimage.enable = true;
+  programs.appimage.binfmt = true;
+  programs.nh = {
+      enable = true;
+      flake = "/home/ixm/nixos";
+  };
 
 
 
-  # فعال‌سازی Flatpak
+
+  programs.nix-ld.libraries = with pkgs; [ icu fontconfig freetype libGL libx11 libxext libxi libxrender libxtst dbus glib libice libsm 
+  webkitgtk_4_1 gtk3 libsoup_3 gst_all_1.gstreamer gst_all_1.gst-plugins-base gst_all_1.gst-plugins-good
+  ];
+
+  # Flatpak
   services.flatpak.enable = true;
 
   system.stateVersion = "26.11";
