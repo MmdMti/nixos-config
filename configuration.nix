@@ -19,7 +19,7 @@
 
   # Wi-Fi fixes
   boot.extraModprobeConfig = ''
-    options iwlwifi bt_coex_active=0 power_save=0 disable_11ax=1
+    options iwlwifi bt_coex_active=0 power_save=0 disable_11ax=1 swcrypto=1
     options iwlmvm power_scheme=1
   '';
 
@@ -83,7 +83,7 @@
   users.users.ixm.shell = pkgs.zsh;
   programs.zsh = {
     enable = true;
-    autosuggestions.enable = true;
+    autosuggestions.enable = false;
     syntaxHighlighting.enable = true;
   };
 
@@ -152,7 +152,7 @@
 
 
 
-  programs.nix-ld.libraries = with pkgs; [ icu fontconfig freetype libGL libx11 libxext libxi libxrender libxtst dbus glib libice libsm 
+  programs.nix-ld.libraries = with pkgs; [ icu fontconfig freetype libGL libx11 libxext libxi libxrender libxtst dbus glib libice libsm libepoxy
   webkitgtk_4_1 gtk3 libsoup_3 gst_all_1.gstreamer gst_all_1.gst-plugins-base gst_all_1.gst-plugins-good
   ];
 
